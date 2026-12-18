@@ -9,7 +9,7 @@ sudo apt install -y \
 	curl jq unzip
 
 ua='iris-gtfs-rt-feed CI'
-qsv_release='286558142' # v16.1.0
+qsv_release='462928296' # v30.0.0
 releases_url="https://api.github.com/repos/dathere/qsv/releases/$qsv_release"
 assets_url="$(
 	curl "$releases_url" -H 'Accept: application/json' -H "User-Agent: $ua" -L -fsS \
