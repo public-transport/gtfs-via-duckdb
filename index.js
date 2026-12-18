@@ -32,6 +32,7 @@ const convertGtfsToSql = async (pathToDb, files, opt = {}) => {
 		statsByAgencyIdAndRouteIdAndStopAndHour: 'none',
 		statsActiveTripsByHour: 'none',
 		importMetadata: false,
+		duckdbStorageCompatibilityVersion: process.env.DUCKDB_STORAGE_COMPATIBILITY_VERSION ?? null,
 		...opt,
 	}
 	debug('opt', opt)
@@ -44,6 +45,7 @@ const convertGtfsToSql = async (pathToDb, files, opt = {}) => {
 		statsByRouteIdAndDate,
 		statsByAgencyIdAndRouteIdAndStopAndHour,
 		statsActiveTripsByHour,
+		duckdbStorageCompatibilityVersion,
 	} = opt
 
 	if (ignoreUnsupportedFiles) {
@@ -138,7 +140,14 @@ const convertGtfsToSql = async (pathToDb, files, opt = {}) => {
 
 	opt.importStart = Date.now()
 
-	const instance = await DuckDBInstance.create(pathToDb)
+	const instance = await DuckDBInstance.create(pathToDb, {
+		...(duckdbStorageCompatibilityVersion
+			? {
+				storage_compatibility_version: duckdbStorageCompatibilityVersion,
+			}
+			: {}
+		),
+	})
 	const db = await instance.connect()
 	db[RUN] = async (query, ...args) => {
 		debugSql('db[RUN]', query, ...args)
