@@ -32,6 +32,9 @@ const {
 		'route-types-scheme': {
 			type: 'string',
 		},
+		'route-types-schemes': {
+			type: 'string',
+		},
 		'trips-without-shape-id': {
 			type: 'boolean',
 		},
@@ -73,8 +76,8 @@ Options:
                                   on to be specified as well (e.g. stop_times.txt
                                   requires trips.txt). Default: false
     --ignore-unsupported      -u  Ignore unsupported files. Default: false
-    --route-types-scheme          Set of route_type values to support.
-                                    - basic: core route types in the GTFS spec
+    --route-types-scheme/         Set of route_type values to support.
+    --route-types-schemes           - basic: core route types in the GTFS spec
                                     - google-extended: Extended GTFS Route Types [1]
                                     - tpeg-pti: proposed TPEG-PTI-based route types [2]
 	                                May also be a set of these schemes, separated by \`,\`.
@@ -142,7 +145,7 @@ const opt = {
 	silent: !!flags.silent,
 	requireDependencies: !!flags['require-dependencies'],
 	ignoreUnsupportedFiles: !!flags['ignore-unsupported'],
-	routeTypesScheme: flags['route-types-scheme'] || 'google-extended',
+	routeTypesSchemes: ['google-extended'],
 	tripsWithoutShapeId: !!flags['trips-without-shape-id'],
 	routesWithoutAgencyId: !!flags['routes-without-agency-id'],
 	stopsLocationIndex: !!flags['stops-location-index'],
@@ -150,6 +153,11 @@ const opt = {
 	statsByAgencyIdAndRouteIdAndStopAndHour: flags['stats-by-agency-route-stop-hour'] || 'none',
 	statsActiveTripsByHour: flags['stats-active-trips-by-hour'] || 'none',
 	importMetadata: !!flags['import-metadata'],
+}
+if ('route-types-schemes' in flags) {
+        opt.routeTypesSchemes = flags['route-types-schemes'].split(',')
+} else if ('route-types-scheme' in flags) {
+        opt.routeTypesSchemes = [flags['route-types-scheme']]
 }
 if ('stops-without-level-id' in flags) {
 	opt.stopsWithoutLevelId = flags['stops-without-level-id']

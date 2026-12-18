@@ -146,8 +146,8 @@ Options:
                                   on to be specified as well (e.g. stop_times.txt
                                   requires trips.txt). Default: false
     --ignore-unsupported      -u  Ignore unsupported files. Default: false
-    --route-types-scheme          Set of route_type values to support.
-                                    - basic: core route types in the GTFS spec
+    --route-types-scheme/         Set of route_type values to support.
+    --route-types-schemes           - basic: core route types in the GTFS spec
                                     - google-extended: Extended GTFS Route Types [1]
                                     - tpeg-pti: proposed TPEG-PTI-based route types [2]
                                     May also be a set of these schemes, separated by `,`.
