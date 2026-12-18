@@ -19,6 +19,11 @@ jobs:
         node-version:
           - '22.x'
           - '24.x'
+          - '26.x'
+        duckdb-version:
+          # todo: don't hard-code exact versions here
+          - '1.4.4' # 1.4 is LTS
+          - '2.0.1' # 2.0 is LTS
 
     steps:
     - name: checkout
@@ -31,12 +36,15 @@ jobs:
     - name: install DuckDB
       run: |
         set -eux -o pipefail
-        curl -fsSL -U '${{ github.repository }} CI' 'https://install.duckdb.org' | sh
-        echo "$HOME/.duckdb/cli/latest" >>"$GITHUB_PATH"
-        ~/.duckdb/cli/latest/duckdb --version
+        curl -fsSL -A '${{ github.repository }} CI' 'https://install.duckdb.org' \
+          | env DUCKDB_VERSION='${{ matrix.duckdb-version }}' sh -x
+        echo "$HOME/.duckdb/cli/${{ matrix.duckdb-version }}" >>"$GITHUB_PATH"
+        ~/.duckdb/cli/${{ matrix.duckdb-version }}/duckdb --version
 
     - run: npm install
 
     - run: npm run lint
     - name: npm test
       run : npm test
+      env:
+        DUCKDB_STORAGE_COMPATIBILITY_VERSION: 'v${{ matrix.duckdb-version }}'
