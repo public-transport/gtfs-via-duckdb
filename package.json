@@ -58,7 +58,7 @@
 		"node": ">=22"
 	},
 	"dependencies": {
-		"@duckdb/node-api": "^1.4.4-r.1",
+		"@duckdb/node-api": "^2.0.1-r.1",
 		"@eslint/js": "^10.0.1",
 		"debug": "^4.3.3",
 		"globals": "^17.15.0",
