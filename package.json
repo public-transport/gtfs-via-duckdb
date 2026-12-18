@@ -59,13 +59,15 @@
 	},
 	"dependencies": {
 		"@duckdb/node-api": "^1.4.4-r.1",
+		"@eslint/js": "^10.0.1",
 		"debug": "^4.3.3",
+		"globals": "^17.15.0",
 		"gtfs-utils": "^5.1.0",
 		"sequencify": "0.0.7"
 	},
 	"devDependencies": {
 		"csv-parser": "^3.0.0",
-		"eslint": "^9.36.0",
+		"eslint": "^10.17.0",
 		"sample-gtfs-feed": "^0.13.0",
 		"tinybench": "^6.0.0"
 	},
