@@ -16,7 +16,11 @@ tz_sql="SET TimeZone = 'Europe/Berlin';"
 
 # todo: what about sample-gtfs-feed@0.13?
 # --lower-case-lang-codes: Even though sample-gtfs-feed@0.11.2 *does not* contain invalid-case language codes (e.g. de_aT or de-at), we check that with --lower-case-lang-codes valid ones are still accepted.
-../cli.js -d --trips-without-shape-id --lower-case-lang-codes -- \
+../cli.js -d --import-metadata \
+	--trips-without-shape-id \
+	--lower-case-lang-codes \
+	--route-types-schemes google-extended,french-carpooling,otp-carpooling \
+	-- \
 	"$path_to_db" \
 	../node_modules/sample-gtfs-feed/gtfs/feed_info.txt \
 	../node_modules/sample-gtfs-feed/gtfs/agency.txt \
@@ -316,5 +320,24 @@ dep_arr_time_smoke_test=$(cat << EOF
 EOF
 )
 duckdb -csv -noheader -c "$dep_arr_time_smoke_test" "$path_to_db"
+
+insert_carpooling_routes=$(cat << EOF
+	INSERT INTO routes (
+		route_id,
+		agency_id,
+		route_type
+	)
+	VALUES
+		-- used by the French NAP [1]
+		-- [1] https://github.com/google/transit/issues/430#issuecomment-4432430607
+		('carpooling-route-a', 'FTA', '1550'),
+		-- used by OTP [1] and Amarillo [2]
+		-- [1] https://github.com/opentripplanner/OpenTripPlanner/pull/4641
+		-- [2] https://github.com/mfdz/amarillo/blob/0f10cc70c574fa413c9b30d22bcd69fa4f5f5125/amarillo/services/gtfs_constants.py#L4
+		('carpooling-route-b', 'FTA', '1551'),
+		('carpooling-route-c', 'FTA', '1560')
+EOF
+)
+duckdb -csv -noheader -c "$insert_carpooling_routes" "$path_to_db"
 
 echo 'works ✔'
