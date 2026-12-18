@@ -47,6 +47,7 @@ EOF
 tables_rows=$(duckdb -csv -noheader -c "$tables_query")
 # note that one.transfers is missing
 tables_expected=$(cat << EOF
+one._route_types_to_basic
 one.agency
 one.arrivals_departures
 one.calendar
@@ -62,6 +63,7 @@ one.stops
 one.trips
 one.valid_lang_codes
 one.valid_timezones
+two._route_types_to_basic
 two.agency
 two.arrivals_departures
 two.calendar
